@@ -18,6 +18,8 @@ defaults:
     values: { title: "Webiny 6.5" }
   - scope: { path: "standalone-webiny.md" }
     values: { title: "Introducing standalone Webiny" }
+  - scope: { path: "standalone-webiny-beta.md" }
+    values: { title: "Standalone Webiny is in beta" }
   - scope: { path: "lambda-web-functions.md" }
     values: { title: "Webiny's API moves to Lambda web functions, without API Gateway" }
   - scope: { path: "lambda-web-functions-try-it.md" }
