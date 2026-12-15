@@ -30,6 +30,14 @@ That's a complete production setup on one machine, at `http://localhost:8080`. O
 
 The secrets moved too. In the first alpha, the config file held placeholder values for them. Now the API reads all four from environment variables when it starts, and `create-webiny-project` writes random values for them into `.env`. The same image runs in every environment, and only the settings change.
 
+## Search runs in Postgres
+
+In September we said OpenSearch support was in progress. We changed our minds. Webiny is not adding OpenSearch, on standalone or on AWS. Search goes to Postgres.
+
+In the alpha, every database filtered in memory. The API loaded a model's entries and searched them in the Node process. On Postgres and PGlite, search and filters now run in the database. Every word of the search term has to match a word in a searchable field. The last word also matches the start of a word, so results show up while you type. Filters and sorting use indexed columns, so list queries stay fast as a model grows.
+
+That's one less cluster to run and pay for. SQLite still filters in memory, so keep it for development and small sites.
+
 ## More than one machine
 
 One machine is a single point of failure, and you grow it by buying a bigger machine. For a lot of teams that is fine. For the rest, the API now runs as several containers behind a load balancer.
@@ -84,7 +92,6 @@ A beta is not done, so here is what you won't find yet.
 - **No content migration between standalone and AWS.** Project code moves fine, because extensions, plugins and admin customisations are the same on both. Content doesn't move yet. Decide before you put content in.
 - **No ready-made infrastructure templates.** You get the images and `compose.yml`. The Terraform for ECS, or whatever your platform needs, is still yours to write. We'd like to ship templates for the common platforms, starting with ECS.
 - **No dedicated health route.** Health checks use `/graphql`, which works, but it isn't pretty.
-- **No OpenSearch on standalone.** In September we said it was in progress. It didn't make the beta. Postgres now searches and filters in the database, with full-text search and indexed columns, and for most content sets that's enough. SQLite still filters in memory, so keep it for development and small sites.
 
 ## Try it
 
