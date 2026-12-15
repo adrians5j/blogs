@@ -16,11 +16,13 @@ The first question is still how you want to host the project. Pick Standalone, p
 
 The database prompt has a third option now. SQLite and PostgreSQL were already there. PGlite is new. It is Postgres compiled to WebAssembly, and Webiny starts it next to the API. You get real Postgres behaviour on your laptop with nothing to install. It's for development only, since there is no server for a deployed API to connect to.
 
+SQLite is for development too. We test Webiny in production on Postgres only, so that's the database to run it on.
+
 ## Docker comes with the project
 
 This was the most common question after the alpha. "Fine, it runs on my laptop. How do I run it on a server?"
 
-Every new SQLite or PostgreSQL project now comes with a `Dockerfile` and a `compose.yml`. The Dockerfile builds two images. One is the API, a Node process. The other is the Admin app, served by nginx. The nginx image also sends `/api` to the API container, so both share one address.
+Every new PostgreSQL project now comes with a `Dockerfile` and a `compose.yml`. SQLite projects get them too, for trying the images, but production means Postgres. The Dockerfile builds two images. One is the API, a Node process. The other is the Admin app, served by nginx. The nginx image also sends `/api` to the API container, so both share one address.
 
 ```bash
 docker compose up --build
@@ -36,7 +38,7 @@ In September we said OpenSearch support was in progress. We changed our minds. W
 
 In the alpha, every database filtered in memory. The API loaded a model's entries and searched them in the Node process. On Postgres and PGlite, search and filters now run in the database. Every word of the search term has to match a word in a searchable field. The last word also matches the start of a word, so results show up while you type. Filters and sorting use indexed columns, so list queries stay fast as a model grows.
 
-That's one less cluster to run and pay for. SQLite still filters in memory, so keep it for development and small sites.
+That's one less cluster to run and pay for. SQLite still filters in memory, which is fine on a laptop.
 
 ## More than one machine
 
