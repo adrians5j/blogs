@@ -14,9 +14,11 @@ npx create-webiny-project my-webiny-project
 
 The first question is still how you want to host the project. Pick Standalone, pick a database, and run `yarn dev`. Webiny comes up at `http://localhost:3001`, with the API under `/api`. You still don't need an AWS account, and nothing gets deployed.
 
-The database prompt has a third option now. SQLite and PostgreSQL were already there. PGlite is new. It is Postgres compiled to WebAssembly, and Webiny starts it next to the API. You get real Postgres behaviour on your laptop with nothing to install. It's for development only, since there is no server for a deployed API to connect to.
+The database prompt changed too. A PostgreSQL project no longer needs a Postgres server on your laptop. Under `yarn dev` it runs PGlite, which is Postgres compiled to WebAssembly, next to the API. When you build and deploy, the same project connects to a real Postgres server. You install nothing, and you still develop on Postgres.
 
-SQLite is for development too. We test Webiny in production on Postgres only, so that's the database to run it on.
+The prompt also has a new option: Supabase. Pick it and Webiny runs on Postgres in your own Supabase project, during development too. You create two database roles once, set four variables, and that's it.
+
+SQLite is still there, for development only. We test Webiny in production on Postgres only, so that's the database to run it on.
 
 ## Docker comes with the project
 
@@ -36,7 +38,7 @@ The secrets moved too. In the first alpha, the config file held placeholder valu
 
 In September we said OpenSearch support was in progress. We changed our minds. Webiny is not adding OpenSearch, on standalone or on AWS. Search goes to Postgres.
 
-In the alpha, every database filtered in memory. The API loaded a model's entries and searched them in the Node process. On Postgres and PGlite, search and filters now run in the database. Every word of the search term has to match a word in a searchable field. The last word also matches the start of a word, so results show up while you type. Filters and sorting use indexed columns, so list queries stay fast as a model grows.
+In the alpha, every database filtered in memory. The API loaded a model's entries and searched them in the Node process. On Postgres, search and filters now run in the database. Every word of the search term has to match a word in a searchable field. The last word also matches the start of a word, so results show up while you type. Filters and sorting use indexed columns, so list queries stay fast as a model grows.
 
 That's one less cluster to run and pay for. SQLite still filters in memory, which is fine on a laptop.
 
